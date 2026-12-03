@@ -95,6 +95,7 @@ export function WritePage() {
       {mode === 'kiez' ? (
         <label>Kiez
           <select value={kiezId} onChange={(e) => setKiezId(e.target.value)}>
+            {!kiezId && <option value="">— Kiez —</option>}
             {KIEZE.map((k) => <option key={k.id} value={k.id}>{k.name} ({k.bezirk})</option>)}
           </select>
         </label>

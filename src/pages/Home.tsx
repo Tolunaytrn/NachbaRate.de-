@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { BerlinMap } from '../components/BerlinMap'
 import { AddressSearch } from '../components/AddressSearch'
+import { Landing } from '../components/Landing'
 import { Stars, fmt } from '../components/Stars'
 import { BEZIRKE, KIEZE } from '../data/berlin'
 import { useI18n } from '../lib/i18n'
@@ -15,7 +16,7 @@ export function Home() {
   const [blds, setBlds] = useState<Building[]>([])
   const [open, setOpen] = useState<string | null>(null)
 
-  useEffect(() => { allKiezReviews().then(setReviews).catch(() => {}); loadBuildings().then(setBlds).catch(() => {}) }, [])
+  useEffect(() => { allKiezReviews().then((r) => setReviews([...r].sort((a, b) => b.created_at.localeCompare(a.created_at)))).catch(() => {}); loadBuildings().then(setBlds).catch(() => {}) }, [])
 
   const byKiez = useMemo(() => {
     const m: Record<string, Review[]> = {}
@@ -31,8 +32,11 @@ export function Home() {
 
   return (
     <>
-      <section className="hero">
-        <h1>{t('tagline')}</h1>
+      <Landing reviews={reviews} onRate={() => nav('/bewerten?type=kiez')}
+        onExplore={() => document.getElementById('entdecken')?.scrollIntoView({ behavior: 'smooth' })} />
+
+      <section className="hero" id="entdecken">
+        <h2>{t('tagline')}</h2>
         <p>{t('heroText')}</p>
         <AddressSearch onPick={(h) => {
           const existing = blds.find((b) => b.osm_key === h.osm_key)

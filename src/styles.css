@@ -84,3 +84,71 @@ footer nav { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wra
 }
 .row label.inline { flex: 0 0 auto; margin: 0; }
 header.top .button { white-space: nowrap; }
+
+/* ---------- landing (screen 1) ---------- */
+.landing {
+  margin: -1rem calc(50% - 50vw) 0; padding: 2.5rem 1rem 3rem;
+  min-height: calc(100vh - 60px); display: flex; flex-direction: column; justify-content: center; gap: 1.8rem;
+  background: radial-gradient(1200px 500px at 50% 0%, #e8f5e9 0%, var(--bg) 70%);
+}
+.landing-head { text-align: center; max-width: 760px; margin: 0 auto; }
+.landing-head h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; margin: 0 0 .6rem; letter-spacing: -.02em; }
+.landing-sub { font-size: 1.15rem; color: var(--muted); margin: 0; }
+.landing-grid { display: grid; grid-template-columns: 1fr 300px 1fr; gap: 2.5rem; align-items: center; max-width: 1100px; margin: 0 auto; width: 100%; }
+.features { display: flex; flex-direction: column; gap: 1.6rem; }
+.features.left { text-align: right; }
+.feature { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.2rem; box-shadow: 0 6px 24px rgba(30, 60, 30, .06); }
+.feature p { margin: .3rem 0 0; }
+.feature-icon { font-size: 1.8rem; }
+.phone {
+  position: relative; width: 300px; height: 560px; border-radius: 44px; background: #111; padding: 14px;
+  box-shadow: 0 30px 60px rgba(0,0,0,.25), inset 0 0 0 2px #333; margin: 0 auto;
+}
+.phone-notch { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); width: 110px; height: 24px; background: #111; border-radius: 0 0 16px 16px; z-index: 3; }
+.phone-top { position: absolute; top: 14px; left: 14px; right: 14px; height: 74px; z-index: 2; background: #fff; border-radius: 32px 32px 0 0; padding: 34px 16px 0; font-size: 1rem; display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line); }
+.phone-top b { color: var(--brand); }
+.phone-top span { font-size: .7rem; color: var(--muted); }
+.phone-screen { height: 100%; border-radius: 32px; background: #f4f6f8; overflow: hidden; padding-top: 80px; }
+.phone-feed { display: flex; flex-direction: column; gap: 10px; padding: 0 10px; animation: feed 38s linear infinite; }
+.phone-screen:hover .phone-feed { animation-play-state: paused; }
+.phone-card { background: #fff; border-radius: 14px; padding: 10px 12px; box-shadow: 0 1px 3px rgba(0,0,0,.06); font-size: .82rem; }
+.phone-card p { margin: .3rem 0 0; color: #333; }
+.phone-card-head { display: flex; justify-content: space-between; align-items: center; gap: .4rem; }
+@keyframes feed { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+@media (prefers-reduced-motion: reduce) { .phone-feed { animation: none; } }
+.landing-cta { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
+.landing-cta button { font-size: 1.1rem; padding: .8rem 1.6rem; border-radius: 12px; }
+.hero h2 { font-size: 1.6rem; margin-top: 2.5rem; }
+@media (max-width: 900px) {
+  .landing-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+  .features.left { text-align: left; order: 2; }
+  .phone { order: 1; width: 260px; height: 440px; }
+  .features.right { order: 3; }
+  .landing { min-height: 0; }
+}
+.phone { height: 500px; }
+.phone-logo { white-space: nowrap; font-size: .95rem; }
+.phone-label { font-size: .68rem; color: var(--muted); text-align: right; }
+.logo { white-space: nowrap; }
+header.top select { width: auto; }
+.landing { gap: 1.4rem; padding-top: 1.8rem; }
+@media (max-width: 900px) {
+  .phone { height: 400px; width: 250px; }
+  .landing-head h1 { font-size: 2rem; }
+  .landing-sub { font-size: 1rem; }
+  .landing-grid .landing-cta { order: 2; }
+  .features.left { order: 3; } .features.right { order: 4; }
+  .features { gap: .6rem; }
+  .feature { display: flex; gap: .8rem; align-items: flex-start; padding: .7rem .9rem; }
+  .feature p { margin: 0; font-size: .92rem; }
+  .feature-icon { font-size: 1.4rem; }
+  header.top { padding: .5rem .7rem; }
+  header.top .button.small { padding: .3rem .55rem; font-size: .82rem; }
+}
+.landing-grid .landing-cta { grid-column: 1 / -1; }
+.phone { height: 470px; }
+@media (max-width: 900px) {
+  .phone { height: 400px; }
+  .phone-label { display: none; }
+  .logo { font-size: 1.05rem; }
+}

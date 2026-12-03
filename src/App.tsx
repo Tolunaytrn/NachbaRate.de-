@@ -29,6 +29,7 @@ function Shell() {
           <select value={lang} onChange={(e) => setLang(e.target.value as Lang)} aria-label="Sprache">
             <option value="de">DE</option><option value="en">EN</option><option value="tr">TR</option>
           </select>
+          {user && <Link to="/admin" className="muted small">{user.email}</Link>}
           {user && <button className="link small" onClick={() => signOut()}>{t('logout')}</button>}
         </nav>
       </header>

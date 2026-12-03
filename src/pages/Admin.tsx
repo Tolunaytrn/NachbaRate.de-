@@ -24,11 +24,24 @@ export function Admin() {
     setLatest(await latestReviews(30))
   }
 
-  useEffect(() => { if (DEMO || user) isAdmin().then((a) => { setAdmin(a); if (a) reload() }) }, [user])
+  const [err, setErr] = useState('')
 
-  if (!DEMO && ready && !user) return <AuthBox />
-  if (admin === false) return <p>Bu sayfa sadece moderatörler içindir.</p>
-  if (admin === null) return null
+  useEffect(() => {
+    if (!DEMO && !user) return
+    isAdmin().then((a) => { setAdmin(a); if (a) reload().catch((x) => setErr(String(x))) }).catch((x) => setErr(String(x)))
+  }, [user])
+
+  if (!ready && !DEMO) return <p>Yükleniyor…</p>
+  if (!DEMO && !user) return (<><h1>Moderasyon paneli</h1><p>Önce giriş yapın:</p><AuthBox /></>)
+  if (err) return <p className="error">Hata: {err}</p>
+  if (admin === null) return <p>Yetki kontrol ediliyor…</p>
+  if (admin === false) return (
+    <div>
+      <h1>Moderasyon paneli</h1>
+      <p>Bu hesap moderatör değil: <strong>{user?.email}</strong></p>
+      <p className="muted small">Supabase SQL Editor'da bu e-posta ile admins tablosuna ekleme yapın, sonra sayfayı yenileyin.</p>
+    </div>
+  )
 
   const decide = async (r: Report, remove: boolean) => {
     await decideReport(r, remove, notes[r.id] ?? '')

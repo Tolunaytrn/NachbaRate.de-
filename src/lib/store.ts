@@ -53,7 +53,8 @@ export async function signOut() { await supabase?.auth.signOut() }
 
 export async function isAdmin(): Promise<boolean> {
   if (!supabase) return true // demo: everyone may see the moderation panel
-  const { data } = await supabase.rpc('is_admin')
+  const { data, error } = await supabase.rpc('is_admin')
+  if (error) throw new Error(error.message)
   return data === true
 }
 

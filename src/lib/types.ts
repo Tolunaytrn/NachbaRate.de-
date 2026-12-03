@@ -5,6 +5,19 @@ export const BUILDING_CRITERIA = ['ruhe', 'zustand', 'heizung', 'sauberkeit', 'v
 
 export type Ratings = Record<string, number> // criterion -> 1..5
 
+export type Country = 'DE' | 'PL' | 'CZ'
+export const COUNTRIES: Country[] = ['DE', 'PL', 'CZ']
+
+/** A neighbourhood (Stadtteil / dzielnica / čtvrť) or a whole town. Created on first review. */
+export interface Area {
+  id: string
+  name: string
+  city: string
+  country: Country
+  lat: number
+  lon: number
+}
+
 export interface Building {
   id: string
   osm_key: string
@@ -12,6 +25,9 @@ export interface Building {
   lat: number
   lon: number
   bezirk: string | null
+  city?: string | null
+  country?: string | null
+  area_id?: string | null
   created_at?: string
 }
 
@@ -29,6 +45,7 @@ export interface Review {
   verified: boolean
   status: 'published' | 'hidden'
   reply: string | null
+  moderation_note?: string | null
   created_at: string
 }
 
@@ -40,6 +57,8 @@ export interface Report {
   reason: string
   details: string
   contact: string
+  reporter_name?: string | null
+  good_faith?: boolean
   status: 'open' | 'kept' | 'removed'
   decision_note: string | null
   created_at: string

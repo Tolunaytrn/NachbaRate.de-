@@ -17,7 +17,8 @@ export const BEZIRKE: Record<string, string[]> = {
 export interface Kiez { id: string; name: string; bezirk: string }
 
 export const slug = (s: string) =>
-  s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+  s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/ł/g, 'l')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '') // ó→o, ř→r, ś→s …
     .replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
 
 export const KIEZE: Kiez[] = Object.entries(BEZIRKE).flatMap(([bezirk, names]) =>

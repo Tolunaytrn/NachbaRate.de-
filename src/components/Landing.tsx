@@ -6,12 +6,12 @@ import { kiezById } from '../data/berlin'
 // Shown in the phones while there are fewer than 4 real reviews. Always labelled as examples:
 // presenting invented reviews as genuine would be misleading (§ 5 UWG).
 const EXAMPLES = [
-  { kiez: 'Neukölln', stars: 4, text: 'Abends belebt, aber in den Seitenstraßen erstaunlich ruhig. Das Tempelhofer Feld ist direkt um die Ecke.' },
-  { kiez: 'Prenzlauer Berg', stars: 4.5, text: 'Sehr sauber, viele Spielplätze, super für Familien. Die Mieten sind leider hoch.' },
-  { kiez: 'Wedding', stars: 3.5, text: 'Gute Anbindung mit U6 und S-Bahn. Rund um den Leopoldplatz nachts etwas unruhig.' },
-  { kiez: 'Friedrichshain · Altbau', stars: 2.5, text: 'Schöne Wohnungen, aber die Heizung fiel jeden Winter mehrmals aus. Die Hausverwaltung reagiert langsam.' },
-  { kiez: 'Köpenick', stars: 4.5, text: 'Viel Wasser und Wald, sehr ruhig. Bis Mitte braucht man aber eine Weile.' },
-  { kiez: 'Kreuzberg', stars: 3.5, text: 'Viele Cafés und Leben auf der Straße, am Wochenende aber laut. Das Hinterhaus ist deutlich ruhiger.' },
+  { kiez: 'Neukölln, Berlin', stars: 4, text: 'Abends belebt, aber in den Seitenstraßen erstaunlich ruhig. Das Tempelhofer Feld ist direkt um die Ecke.' },
+  { kiez: 'Mokotów, Warszawa', stars: 4.5, text: 'Spokojna okolica, dużo zieleni i dobre połączenie metrem. Czynsze niestety wysokie.' },
+  { kiez: 'Ehrenfeld, Köln', stars: 3.5, text: 'Viele Cafés und Kultur, gute Anbindung. Am Wochenende rund um die Venloer Straße laut.' },
+  { kiez: 'Žižkov, Praha', stars: 3.5, text: 'Živá čtvrť se spoustou hospod. Staré domy, v zimě občas problémy s topením.' },
+  { kiez: 'Linden, Hannover', stars: 4, text: 'Bunt und lebendig, alles zu Fuß erreichbar. Parkplätze sind schwer zu finden.' },
+  { kiez: 'Kazimierz, Kraków', stars: 3, text: 'Piękna dzielnica, ale w weekendy bardzo głośno przez turystów i bary.' },
 ]
 
 type Copy = {
@@ -23,48 +23,78 @@ type Copy = {
 const TXT: Record<Lang, Copy> = {
   de: {
     h1a: 'Wie wohnt es sich dort wirklich?', h1b: 'Frag die, die schon da waren.',
-    sub: 'Lärm, Heizung, Hausverwaltung, Nachbarschaft – was in keiner Wohnungsanzeige steht, erzählen frühere Mieter:innen auf NachbaRate.',
-    cta1: 'Kiez bewerten', cta2: 'Karte ansehen', example: 'Beispiel', latest: 'Neueste Bewertungen',
-    sky: '96 Kieze. 12 Bezirke. Eine Stadt.',
+    sub: 'Lärm, Heizung, Hausverwaltung, Nachbarschaft – was in keiner Wohnungsanzeige steht, erzählen frühere Mieter:innen auf NachbaRate. In ganz Deutschland, Polen und Tschechien.',
+    cta1: 'Viertel bewerten', cta2: 'Karte ansehen', example: 'Beispiel', latest: 'Neueste Bewertungen',
+    sky: 'Deutschland. Polska. Česko.',
     featTitle: 'Was du vor dem Einzug wissen solltest',
     feats: [
-      ['Echte Erfahrungen', 'Wie es sich in einem Haus oder Kiez wirklich lebt – erzählt von Menschen, die dort gewohnt haben.'],
-      ['Der Kiez auf einen Blick', 'Stärken und Schwächen eines Kiezes in Sekunden, statt hunderte Kommentare zu lesen.'],
-      ['Scores & Rankings', 'Vergleiche Kieze und Bezirke nach Ruhe, Sicherheit, ÖPNV und mehr.'],
-      ['Auf der Karte entdecken', 'Finde bewertete Häuser und Kieze direkt auf der Berlin-Karte.'],
+      ['Echte Erfahrungen', 'Wie es sich in einem Haus oder Viertel wirklich lebt – erzählt von Menschen, die dort gewohnt haben.'],
+      ['Das Viertel auf einen Blick', 'Stärken und Schwächen eines Viertels in Sekunden, statt hunderte Kommentare zu lesen.'],
+      ['Scores & Rankings', 'Vergleiche Viertel und Städte nach Ruhe, Sicherheit, ÖPNV und mehr.'],
+      ['Auf der Karte entdecken', 'Finde bewertete Häuser und Viertel direkt auf der Karte.'],
     ],
     strengths: 'Stärken', weaknesses: 'Schwächen', good: ['Viel Grün', 'Gute U-Bahn', 'Cafés'], bad: ['Laute Hauptstraße', 'Hohe Mieten'],
-    ranking: 'Bezirke nach Ruhe', search: 'Adresse suchen …',
+    ranking: 'Städte nach Ruhe', search: 'Adresse suchen …',
   },
   en: {
     h1a: 'What is it really like to live there?', h1b: 'Ask the people who did.',
-    sub: 'Noise, heating, property management, neighbours – what no listing tells you, former tenants share on NachbaRate.',
+    sub: 'Noise, heating, property management, neighbours – what no listing tells you, former tenants share on NachbaRate. Across Germany, Poland and the Czech Republic.',
     cta1: 'Rate a neighbourhood', cta2: 'Open the map', example: 'Example', latest: 'Latest reviews',
-    sky: '96 neighbourhoods. 12 districts. One city.',
+    sky: 'Deutschland. Polska. Česko.',
     featTitle: 'What to know before you move in',
     feats: [
       ['Real experiences', 'What life in a building or neighbourhood is really like – told by people who lived there.'],
       ['Neighbourhood at a glance', 'Strengths and weaknesses in seconds instead of reading hundreds of comments.'],
-      ['Scores & rankings', 'Compare neighbourhoods and districts by quietness, safety, transport and more.'],
-      ['Explore on the map', 'Find rated buildings and neighbourhoods right on the Berlin map.'],
+      ['Scores & rankings', 'Compare neighbourhoods and cities by quietness, safety, transport and more.'],
+      ['Explore on the map', 'Find rated buildings and neighbourhoods right on the map.'],
     ],
     strengths: 'Strengths', weaknesses: 'Weaknesses', good: ['Lots of green', 'Good U-Bahn', 'Cafés'], bad: ['Noisy main road', 'High rents'],
-    ranking: 'Districts by quietness', search: 'Search address …',
+    ranking: 'Cities by quietness', search: 'Search address …',
+  },
+  pl: {
+    h1a: 'Jak naprawdę się tam mieszka?', h1b: 'Zapytaj tych, którzy tam byli.',
+    sub: 'Hałas, ogrzewanie, zarządca, sąsiedzi – to, czego nie ma w żadnym ogłoszeniu, opowiadają byli najemcy na NachbaRate. W całych Niemczech, Polsce i Czechach.',
+    cta1: 'Oceń dzielnicę', cta2: 'Otwórz mapę', example: 'Przykład', latest: 'Najnowsze opinie',
+    sky: 'Deutschland. Polska. Česko.',
+    featTitle: 'Co warto wiedzieć przed przeprowadzką',
+    feats: [
+      ['Prawdziwe doświadczenia', 'Jak naprawdę żyje się w budynku czy dzielnicy – opowiedziane przez ludzi, którzy tam mieszkali.'],
+      ['Dzielnica w skrócie', 'Mocne i słabe strony dzielnicy w kilka sekund zamiast czytania setek komentarzy.'],
+      ['Oceny i rankingi', 'Porównuj dzielnice i miasta pod względem ciszy, bezpieczeństwa, komunikacji i nie tylko.'],
+      ['Odkrywaj na mapie', 'Znajdź ocenione budynki i dzielnice bezpośrednio na mapie.'],
+    ],
+    strengths: 'Mocne strony', weaknesses: 'Słabe strony', good: ['Dużo zieleni', 'Dobre metro', 'Kawiarnie'], bad: ['Głośna ulica', 'Wysokie czynsze'],
+    ranking: 'Miasta według ciszy', search: 'Szukaj adresu …',
+  },
+  cs: {
+    h1a: 'Jak se tam doopravdy bydlí?', h1b: 'Zeptej se těch, kdo tam byli.',
+    sub: 'Hluk, topení, správa domu, sousedé – co v žádném inzerátu nenajdeš, vyprávějí bývalí nájemníci na NachbaRate. V celém Německu, Polsku a Česku.',
+    cta1: 'Ohodnotit čtvrť', cta2: 'Otevřít mapu', example: 'Příklad', latest: 'Nejnovější hodnocení',
+    sky: 'Deutschland. Polska. Česko.',
+    featTitle: 'Co vědět před stěhováním',
+    feats: [
+      ['Skutečné zkušenosti', 'Jak se v domě nebo čtvrti opravdu žije – podle lidí, kteří tam bydleli.'],
+      ['Čtvrť na první pohled', 'Silné a slabé stránky čtvrti během pár sekund, bez čtení stovek komentářů.'],
+      ['Skóre a žebříčky', 'Porovnej čtvrti a města podle klidu, bezpečnosti, MHD a dalšího.'],
+      ['Objevuj na mapě', 'Najdi hodnocené domy a čtvrti přímo na mapě.'],
+    ],
+    strengths: 'Silné stránky', weaknesses: 'Slabé stránky', good: ['Hodně zeleně', 'Dobré metro', 'Kavárny'], bad: ['Hlučná ulice', 'Vysoké nájmy'],
+    ranking: 'Města podle klidu', search: 'Hledat adresu …',
   },
   tr: {
     h1a: 'Orada yaşamak gerçekten nasıl?', h1b: 'Daha önce oturanlara sor.',
-    sub: "Gürültü, kalorifer, bina yönetimi, komşuluk – hiçbir ilanda yazmayanları eski kiracılar NachbaRate'te anlatıyor.",
+    sub: "Gürültü, kalorifer, bina yönetimi, komşuluk – hiçbir ilanda yazmayanları eski kiracılar NachbaRate'te anlatıyor. Almanya, Polonya ve Çekya'nın tamamında.",
     cta1: 'Mahalle değerlendir', cta2: 'Haritayı aç', example: 'Örnek', latest: 'Son yorumlar',
-    sky: '96 mahalle. 12 ilçe. Tek şehir.',
+    sky: 'Deutschland. Polska. Česko.',
     featTitle: 'Taşınmadan önce bilmen gerekenler',
     feats: [
       ['Gerçek deneyimler', 'Bir binada ya da mahallede yaşamanın gerçekte nasıl olduğunu, orada oturmuş kişilerden öğren.'],
       ['Mahalle tek bakışta', 'Yüzlerce yorumu tek tek okumadan, mahallenin güçlü ve zayıf yönlerini saniyeler içinde gör.'],
-      ['Skorlar ve sıralamalar', 'Mahalleleri ve ilçeleri sessizlik, güvenlik, ulaşım ve daha fazlasına göre karşılaştır.'],
-      ['Haritada keşfet', 'Puanlanmış binaları ve mahalleleri doğrudan Berlin haritasında bul.'],
+      ['Skorlar ve sıralamalar', 'Mahalleleri ve şehirleri sessizlik, güvenlik, ulaşım ve daha fazlasına göre karşılaştır.'],
+      ['Haritada keşfet', 'Puanlanmış binaları ve mahalleleri doğrudan haritada bul.'],
     ],
     strengths: 'Güçlü yönler', weaknesses: 'Zayıf yönler', good: ['Bol yeşil alan', 'İyi U-Bahn', 'Kafeler'], bad: ['Gürültülü cadde', 'Yüksek kira'],
-    ranking: 'Sessizliğe göre ilçeler', search: 'Adres ara …',
+    ranking: 'Sessizliğe göre şehirler', search: 'Adres ara …',
   },
 }
 
@@ -118,7 +148,7 @@ function KiezSheet({ x }: { x: Copy }) {
 }
 
 function Ranking({ x }: { x: Copy }) {
-  const rows: [string, number][] = [['Steglitz-Zehlendorf', 4.6], ['Treptow-Köpenick', 4.4], ['Pankow', 4.1], ['Reinickendorf', 3.9], ['Mitte', 3.2], ['Friedrichshain-Kreuzberg', 2.9]]
+  const rows: [string, number][] = [['Freiburg', 4.6], ['Kraków', 4.4], ['Leipzig', 4.1], ['Brno', 3.9], ['Warszawa', 3.6], ['Berlin', 3.2]]
   return (
     <div className="sheet">
       <div className="sheet-title"><strong>{x.ranking}</strong></div>
@@ -206,12 +236,12 @@ function Skyline() {
   )
 }
 
-export function Landing({ reviews, onRate, onExplore }: { reviews: Review[]; onRate: () => void; onExplore: () => void }) {
+export function Landing({ reviews, onRate, onExplore, nameOf }: { reviews: Review[]; onRate: () => void; onExplore: () => void; nameOf?: (id: string) => string }) {
   const { lang } = useI18n()
   const x = TXT[lang]
   const real: Card[] = reviews.slice(0, 12).map((r) => {
     const v = Object.values(r.ratings)
-    return { kiez: kiezById(r.kiez_id ?? '')?.name ?? '', stars: v.reduce((a, b) => a + b, 0) / (v.length || 1), text: r.text }
+    return { kiez: nameOf?.(r.kiez_id ?? '') ?? kiezById(r.kiez_id ?? '')?.name ?? '', stars: v.reduce((a, b) => a + b, 0) / (v.length || 1), text: r.text }
   })
   const useReal = real.length >= 4
   const cards = useReal ? real : EXAMPLES

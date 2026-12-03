@@ -13,11 +13,15 @@ const RULES: { key: string; re: RegExp }[] = [
   { key: 'flat', re: /\b(eg|og|dg|erdgeschoss|dachgeschoss|hochparterre)\s+(links|rechts|mitte)\b/i },
   { key: 'flat', re: /\b(links|rechts|mitte)\s+im\s+\d/i },
   { key: 'flat', re: /\bkat\s*\d+|\d+\s*\.\s*kat\b/i },
+  // Polish / Czech: "mieszkanie 12", "m. 5", "3. piętro", "byt č. 4", "2. patro"
+  { key: 'flat', re: /(?<!\p{L})(mieszkani[eua]|lokal|byt)\s*(nr\.?|č\.?)?\s*\d+/iu },
+  { key: 'flat', re: /(?<!\p{L})m\.\s*\d+/u },
+  { key: 'flat', re: /\d{1,2}\s*\.?\s*(pi[eę]tr\p{L}*|pat[rř]\p{L}*)/iu },
   // named private persons: "Herr Müller", "Frau Schmidt", "Hr. Meier", "Familie Yılmaz", "Nachbar Hans Meier", "komşu Ahmet Yılmaz"
-  { key: 'person', re: /(?<!\p{L})(?:[Hh]errn?|[Ff]rau|[Hh]r\.|[Ff]r\.|[Ff]amilie|[Ff]am\.|[Bb]ay|[Bb]ayan)\s+\p{Lu}\p{Ll}+/u },
-  { key: 'person', re: /(?<!\p{L})(?:[Vv]ermieter(?:in)?|[Nn]achbar(?:in)?|[Hh]ausmeister(?:in)?|[Kk]omşu(?:m|su)?|[Ee]v sahibi)\s+(?:namens\s+)?\p{Lu}\p{Ll}+\s+\p{Lu}\p{Ll}+/u },
+  { key: 'person', re: /(?<!\p{L})(?:[Hh]errn?|[Ff]rau|[Hh]r\.|[Ff]r\.|[Ff]amilie|[Ff]am\.|[Bb]ay|[Bb]ayan|[Pp]an[ia]?|[Pp]aní|[Pp]ana|[Pp]anem|[Rr]odzina|[Rr]odina)\s+\p{Lu}\p{Ll}+/u },
+  { key: 'person', re: /(?<!\p{L})(?:[Vv]ermieter(?:in)?|[Nn]achbar(?:in)?|[Hh]ausmeister(?:in)?|[Kk]omşu(?:m|su)?|[Ee]v sahibi|[Ss]ąsiad(?:ka)?|[Ww]łaściciel(?:ka)?|[Ss]oused(?:ka)?|[Pp]ronajímatel(?:ka)?)\s+(?:namens\s+)?\p{Lu}\p{Ll}+\s+\p{Lu}\p{Ll}+/u },
   // obvious insults (small starter list – extend in moderation)
-  { key: 'insult', re: /(?<!\p{L})(arschloch|wichser|hurensohn|fotze|missgeburt|idiot(en)?|penner|schlampe|asi|assi|orospu|piç|şerefsiz|amk|bastard|scumbag|asshole)(?!\p{L})/iu },
+  { key: 'insult', re: /(?<!\p{L})(arschloch|wichser|hurensohn|fotze|missgeburt|idiot(en)?|penner|schlampe|asi|assi|orospu|piç|şerefsiz|amk|bastard|scumbag|asshole|kurwa|chuj|skurwysyn|debil|idiota|kretyn|zmrd|kokot|debil|píča|čurák|hajzl)(?!\p{L})/iu },
 ]
 
 export function checkText(text: string): string[] {

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useI18n, type TKey } from '../lib/i18n'
 import { avg, avgBy, type Review } from '../lib/types'
 import { Stars, fmt } from './Stars'
@@ -14,6 +15,7 @@ export function Summary({ reviews, criteria }: { reviews: Review[]; criteria: re
         <Stars value={total} size={20} />
         <div className="muted">{reviews.length} {t('reviews')}</div>
         {retPct != null && <div className="muted">{retPct}% {t('wouldReturn').toLowerCase()}</div>}
+        <Link to="/so-funktionierts" className="small">{t('transparency')}</Link>
       </div>
       <div className="summary-bars">
         {criteria.map((c) => {

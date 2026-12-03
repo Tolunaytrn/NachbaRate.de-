@@ -22,7 +22,7 @@ export function BuildingPage() {
     <>
       <Link to="/" className="muted small">← {t('back')}</Link>
       <h1>{b.address}</h1>
-      {b.bezirk && <p className="muted">{b.bezirk}</p>}
+      {(b.bezirk || b.city) && <p className="muted">{[b.bezirk, b.city].filter(Boolean).join(', ')}</p>}
       {reviews && <Summary reviews={reviews} criteria={BUILDING_CRITERIA} />}
       <Link className="button" to={`/bewerten?building=${b.id}`}>{t('rateBuilding')}</Link>
       <h2>{t('reviews')}</h2>

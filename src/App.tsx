@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { HashRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
-import { I18nProvider, useI18n, type Lang } from './lib/i18n'
+import { I18nProvider, LANGS, useI18n, type Lang } from './lib/i18n'
 import { DEMO, signOut } from './lib/store'
 import { useUser } from './lib/useUser'
 import { Home } from './pages/Home'
@@ -8,6 +8,7 @@ import { KiezPage } from './pages/KiezPage'
 import { BuildingPage } from './pages/BuildingPage'
 import { WritePage } from './pages/WritePage'
 import { Admin } from './pages/Admin'
+import { Account } from './pages/Account'
 import { Datenschutz, Impressum, Nutzungsbedingungen, SoFunktioniert } from './pages/Legal'
 
 function ScrollTop() {
@@ -30,9 +31,9 @@ function Shell() {
         <nav>
           <Link to="/bewerten" className="button small">{t('writeReview')}</Link>
           <select value={lang} onChange={(e) => setLang(e.target.value as Lang)} aria-label="Sprache">
-            <option value="de">DE</option><option value="en">EN</option><option value="tr">TR</option>
+            {LANGS.map((l) => <option key={l} value={l}>{l.toUpperCase()}</option>)}
           </select>
-          {user && <Link to="/admin" className="muted small">{user.email}</Link>}
+          {user && <Link to="/konto" className="muted small header-account">{t('account')}</Link>}
           {user && <button className="link small" onClick={() => signOut()}>{t('logout')}</button>}
         </nav>
       </header>
@@ -44,6 +45,7 @@ function Shell() {
           <Route path="/haus/:id" element={<BuildingPage />} />
           <Route path="/bewerten" element={<WritePage />} />
           <Route path="/admin" element={<Admin />} />
+          <Route path="/konto" element={<Account />} />
           <Route path="/impressum" element={<Impressum />} />
           <Route path="/datenschutz" element={<Datenschutz />} />
           <Route path="/nutzungsbedingungen" element={<Nutzungsbedingungen />} />

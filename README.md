@@ -1,7 +1,18 @@
 # NachbaRate
 
-Berlin'deki mahalleler (Kiez) ve apartmanlar için kiracı yorum platformu.
-Eski kiracılar oturdukları mahalleyi ve binayı puanlar ve yorumlar.
+Almanya, Polonya ve Çekya'daki mahalleler ve apartmanlar için kiracı yorum platformu.
+Eski kiracılar oturdukları mahalleyi ve binayı puanlar ve yorumlar. Arayüz: DE, EN, PL, CS, TR.
+
+## Yazılımdaki yasal uyum özellikleri
+- **DSA Md. 16:** Herkes "Melden" ile bildirebilir (ad, e-posta, gerekçe, iyi niyet beyanı).
+- **DSA Md. 17:** Kaldırılan yorumun gerekçesi yazan kişiye "Hesabım" sayfasında gösterilir. Bildiren kişiye hazır Almanca karar e-postası admin panelinden açılır.
+- **DSGVO Md. 15/17/20:** "Hesabım" sayfasında veri indirme (JSON), yorum silme, hesap silme.
+- **TDDDG § 25:** Harita (OpenFreeMap) ancak tıklayınca yüklenir. Yazı tipi siteye gömülü, Google'a istek yok. Takip çerezi yok.
+- **UWG § 5b:** "So funktionieren Bewertungen" sayfası ve her özetin altında link. Örnek veriler hep "Beispiel" etiketli.
+- **TDDDG § 19:** Takma adla yazılır, e-posta gösterilmez.
+- **Kişilik hakkı:** Filtre DE/PL/CS/TR dillerinde daire/kat bilgisi, kişi ismi, telefon, e-posta ve hakaret yakalar. Müstakil ev yorumlanamaz.
+- **Kayıt:** 16 yaş ve kullanım şartları onayı.
+- **Gegendarstellung:** Bina yönetiminin cevabı admin panelinden yorumun altına eklenebilir.
 
 ## Site ne yapıyor
 - **Harita:** Berlin'in 12 ilçesi (Bezirk) ortalama puana göre renklenir.
@@ -22,7 +33,7 @@ Bu adımdan sonra site **demo modunda** çalışır: yorumlar sadece ziyaretçin
 
 ## Gerçek veritabanı (Supabase, ücretsiz)
 1. https://supabase.com adresinde hesap açın, yeni proje oluşturun. **Region: Frankfurt (eu-central-1)** seçin.
-2. Projede **SQL Editor** açılır. `supabase/schema.sql` dosyasının içeriği yapıştırılıp **Run** denir.
+2. Projede **SQL Editor** açılır. Önce `supabase/schema.sql`, sonra `supabase/migration_002.sql` dosyasının içeriği yapıştırılıp **Run** denir.
 3. **Authentication → URL Configuration** bölümünde **Site URL** olarak sitenin adresi girilir.
 4. **Project Settings → API** sayfasından `Project URL` ve `anon public` anahtarı kopyalanır.
 5. GitHub'da **Settings → Secrets and variables → Actions → Variables** bölümüne iki değişken eklenir:

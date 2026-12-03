@@ -34,19 +34,20 @@ export function Datenschutz() {
       <h2>2. Welche Daten wir verarbeiten</h2>
       <ul>
         <li><strong>Hosting:</strong> Die Website wird über GitHub Pages (GitHub Inc., USA) ausgeliefert. Dabei verarbeitet GitHub technisch notwendige Zugriffsdaten (z. B. IP-Adresse). Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO. GitHub ist unter dem EU-US Data Privacy Framework zertifiziert.</li>
-        <li><strong>Konto:</strong> Zum Schreiben von Bewertungen speichern wir deine E-Mail-Adresse (Login per E-Mail-Link). Sie wird nie öffentlich angezeigt. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</li>
+        <li><strong>Konto:</strong> Zum Schreiben von Bewertungen speichern wir deine E-Mail-Adresse und ein verschlüsseltes Passwort. Die E-Mail-Adresse wird nie öffentlich angezeigt. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO. Mindestalter: 16 Jahre.</li>
         <li><strong>Bewertungen:</strong> Pseudonym, Bewertungstext, Sterne, Wohnzeitraum. Diese Inhalte sind öffentlich sichtbar. Wir geben die Identität von Verfasser:innen nur heraus, wenn wir gesetzlich dazu verpflichtet sind (z. B. § 21 TDDDG).</li>
         <li><strong>Meldungen:</strong> Grund, Begründung und E-Mail der meldenden Person, zur Bearbeitung nach Art. 16, 17 DSA.</li>
         <li><strong>E-Mail-Versand:</strong> Login-E-Mails werden über Google Gmail (Google Ireland Ltd.) versendet; dabei werden deine E-Mail-Adresse und der Inhalt der Login-E-Mail an Google übermittelt. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</li>
         <li><strong>Datenbank:</strong> Supabase (Supabase Inc.), Serverstandort Frankfurt am Main (EU). Auftragsverarbeitungsvertrag nach Art. 28 DSGVO.</li>
-        <li><strong>Karte:</strong> Kartenkacheln von OpenFreeMap; dabei wird deine IP-Adresse an den Kartenserver übertragen.</li>
-        <li><strong>Adresssuche:</strong> Photon (komoot GmbH, Deutschland); dabei werden Suchbegriff und IP-Adresse übertragen.</li>
+        <li><strong>Karte:</strong> Kartenkacheln von OpenFreeMap. Die Karte wird erst geladen, wenn du auf „Karte laden“ klickst (Einwilligung, Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG); dabei wird deine IP-Adresse an den Kartenserver übertragen. Deine Auswahl speichern wir auf Wunsch im Browser.</li>
+        <li><strong>Ortssuche:</strong> Photon (komoot GmbH, Deutschland), nur wenn du etwas in das Suchfeld eingibst; dabei werden Suchbegriff und IP-Adresse übertragen.</li>
       </ul>
       <p>Wir verwenden keine Tracking-Cookies und keine Werbung. Im Browser speichern wir nur die Spracheinstellung und – nach dem Login – die Sitzung (technisch notwendig, § 25 Abs. 2 TDDDG).</p>
       <h2>3. Speicherdauer</h2>
       <p>Konto- und Bewertungsdaten bis zur Löschung des Kontos. Meldungen bis zu 12 Monate nach der Entscheidung.</p>
       <h2>4. Deine Rechte</h2>
-      <p>Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch (Art. 15–21 DSGVO) sowie Beschwerde bei einer Aufsichtsbehörde, z. B. der Berliner Beauftragten für Datenschutz und Informationsfreiheit.</p>
+      <p>Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch (Art. 15–21 DSGVO) sowie Beschwerde bei einer Aufsichtsbehörde, z. B. der Berliner Beauftragten für Datenschutz und Informationsfreiheit, dem Prezes Urzędu Ochrony Danych Osobowych (Polen) oder dem Úřad pro ochranu osobních údajů (Tschechien).</p>
+      <p>Unter „Mein Konto“ kannst du deine Daten jederzeit selbst herunterladen (Art. 15, 20 DSGVO), einzelne Bewertungen löschen und dein Konto samt allen Bewertungen löschen (Art. 17 DSGVO).</p>
     </div>
   )
 }
@@ -56,19 +57,19 @@ export function Nutzungsbedingungen() {
     <div className="legal">
       <h1>Nutzungsbedingungen</h1><Draft />
       <h2>1. Was NachbaRate ist</h2>
-      <p>NachbaRate ist eine kostenlose Plattform, auf der Mieter:innen ihre Erfahrungen mit Berliner Kiezen und Mehrfamilienhäusern teilen.</p>
+      <p>NachbaRate ist eine kostenlose Plattform, auf der Mieter:innen ihre Erfahrungen mit Wohnvierteln und Mehrfamilienhäusern in Deutschland, Polen und Tschechien teilen.</p>
       <h2>2. Was bewertet werden darf</h2>
       <ul>
-        <li>Kieze (Ortsteile) und Mehrfamilienhäuser als Ganzes.</li>
+        <li>Wohnviertel bzw. Orte und Mehrfamilienhäuser als Ganzes.</li>
         <li><strong>Nicht erlaubt:</strong> einzelne Wohnungen oder Etagen, Einfamilienhäuser, Namen oder erkennbare Beschreibungen von Privatpersonen (Nachbar:innen, private Vermieter:innen), Kontaktdaten.</li>
       </ul>
       <h2>3. Regeln für Bewertungen</h2>
       <ul>
-        <li>Nur eigene Erfahrungen. Du musst selbst dort gewohnt haben bzw. den Kiez aus eigener Erfahrung kennen.</li>
+        <li>Nur eigene Erfahrungen. Du musst selbst dort gewohnt haben bzw. das Viertel aus eigener Erfahrung kennen.</li>
         <li>Meinungen sind erlaubt. Tatsachenbehauptungen (z. B. „Schimmel im Keller“) müssen wahr sein; auf Nachfrage musst du sie belegen können (z. B. Mietvertrag, Fotos).</li>
         <li>Keine Beleidigungen, keine Schmähkritik, keine Diskriminierung, keine Werbung.</li>
         <li>Keine gekauften oder selbst verfassten Bewertungen von Eigentümer:innen oder Verwaltungen.</li>
-        <li>Pro Person eine Bewertung je Kiez bzw. Haus.</li>
+        <li>Pro Person eine Bewertung je Viertel bzw. Haus.</li>
       </ul>
       <h2>4. Meldungen und Moderation (Art. 16, 17, 20 DSA)</h2>
       <p>Jede Person kann eine Bewertung über „Melden“ beanstanden. Wir prüfen die Meldung, holen ggf. eine Stellungnahme samt Nachweisen der Verfasser:in ein und entscheiden, ob die Bewertung bleibt oder entfernt wird. Beide Seiten erhalten eine begründete Entscheidung und können innerhalb von 6 Monaten per E-Mail an [KONTAKT@E-MAIL] widersprechen.</p>

@@ -1,7 +1,7 @@
 // Data access. Uses Supabase when VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY are set;
 // otherwise a demo store that keeps everything in this browser's localStorage.
 import { createClient, type SupabaseClient, type User } from '@supabase/supabase-js'
-import type { Building, NewReview, Report, Review } from './types'
+import type { Area, Building, NewReview, Report, Review } from './types'
 
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
@@ -13,7 +13,7 @@ export const DEMO = !supabase
 
 // ---------- demo (localStorage) ----------
 const LS = 'nachbarate-demo-v1'
-interface DemoDb { reviews: Review[]; buildings: Building[]; reports: Report[] }
+interface DemoDb { reviews: Review[]; buildings: Building[]; reports: Report[]; areas?: Area[] }
 const load = (): DemoDb => {
   try { return JSON.parse(localStorage.getItem(LS) || '') as DemoDb } catch { return { reviews: [], buildings: [], reports: [] } }
 }
@@ -127,7 +127,7 @@ export async function upsertBuilding(b: Omit<Building, 'id'>): Promise<Building>
 }
 
 // ---------- reports (notice & action, DSA Art. 16/17) ----------
-export async function addReport(r: Pick<Report, 'review_id' | 'reason' | 'details' | 'contact'>): Promise<void> {
+export async function addReport(r: Pick<Report, 'review_id' | 'reason' | 'details' | 'contact' | 'reporter_name' | 'good_faith'>): Promise<void> {
   if (!supabase) {
     const db = load()
     db.reports.push({ ...r, id: uid(), status: 'open', decision_note: null, created_at: now() })
@@ -148,7 +148,7 @@ export async function decideReport(report: Report, remove: boolean, note: string
     const rep = db.reports.find((x) => x.id === report.id)
     if (rep) { rep.status = status; rep.decision_note = note }
     const rev = db.reviews.find((x) => x.id === report.review_id)
-    if (rev && remove) rev.status = 'hidden'
+    if (rev && remove) { rev.status = 'hidden'; rev.moderation_note = note }
     return save(db)
   }
   must(await supabase.rpc('decide_report', { p_report_id: report.id, p_remove: remove, p_note: note }))
@@ -160,10 +160,14 @@ export async function latestReviews(limit = 50): Promise<Review[]> {
 }
 
 export async function setReviewStatus(id: string, status: 'published' | 'hidden'): Promise<void> {
+  return moderateReview(id, status, '')
+}
+
+export async function moderateReview(id: string, status: 'published' | 'hidden', note: string): Promise<void> {
   if (!supabase) {
-    const db = load(); const r = db.reviews.find((x) => x.id === id); if (r) r.status = status; return save(db)
+    const db = load(); const r = db.reviews.find((x) => x.id === id); if (r) { r.status = status; r.moderation_note = note || null }; return save(db)
   }
-  must(await supabase.from('reviews').update({ status }).eq('id', id))
+  must(await supabase.rpc('moderate_review', { p_id: id, p_status: status, p_note: note }))
 }
 
 export async function setVerified(id: string, verified: boolean): Promise<void> {
@@ -171,4 +175,49 @@ export async function setVerified(id: string, verified: boolean): Promise<void> 
     const db = load(); const r = db.reviews.find((x) => x.id === id); if (r) r.verified = verified; return save(db)
   }
   must(await supabase.from('reviews').update({ verified }).eq('id', id))
+}
+
+export async function setReply(id: string, reply: string): Promise<void> {
+  if (!supabase) {
+    const db = load(); const r = db.reviews.find((x) => x.id === id); if (r) r.reply = reply || null; return save(db)
+  }
+  must(await supabase.from('reviews').update({ reply: reply || null }).eq('id', id))
+}
+
+// ---------- areas (neighbourhoods in DE / PL / CZ) ----------
+export async function areas(): Promise<Area[]> {
+  if (!supabase) return load().areas ?? []
+  return must(await supabase.from('areas').select('id,name,city,country,lat,lon').limit(10000))
+}
+
+export async function areaById(id: string): Promise<Area | null> {
+  if (!supabase) return (load().areas ?? []).find((a) => a.id === id) ?? null
+  return must(await supabase.from('areas').select('id,name,city,country,lat,lon').eq('id', id).maybeSingle())
+}
+
+export async function upsertArea(a: Area): Promise<void> {
+  if (!supabase) {
+    const db = load(); db.areas ??= []
+    if (!db.areas.some((x) => x.id === a.id)) { db.areas.push(a); save(db) }
+    return
+  }
+  const existing = must(await supabase.from('areas').select('id').eq('id', a.id).maybeSingle())
+  if (!existing) must(await supabase.from('areas').insert(a))
+}
+
+// ---------- the user's own data (GDPR Art. 15, 17, 20; DSA Art. 17) ----------
+export async function myReviews(): Promise<Review[]> {
+  if (!supabase) return load().reviews
+  return must(await supabase.rpc('my_reviews'))
+}
+
+export async function deleteMyReview(id: string): Promise<void> {
+  if (!supabase) { const db = load(); db.reviews = db.reviews.filter((r) => r.id !== id); return save(db) }
+  must(await supabase.rpc('delete_my_review', { p_id: id }))
+}
+
+export async function deleteMyAccount(): Promise<void> {
+  if (!supabase) { localStorage.removeItem(LS); return }
+  must(await supabase.rpc('delete_my_account'))
+  await supabase.auth.signOut()
 }

@@ -49,6 +49,20 @@ export async function sendLoginLink(email: string): Promise<void> {
   if (error) throw new Error(error.message)
 }
 
+// E-mail + password login. With "Confirm email" switched off in Supabase, no e-mail is sent at all.
+export async function signUpWithPassword(email: string, password: string): Promise<'signed_in' | 'confirm_email'> {
+  if (!supabase) return 'signed_in'
+  const { data, error } = await supabase.auth.signUp({ email, password })
+  if (error) throw new Error(error.message)
+  return data.session ? 'signed_in' : 'confirm_email'
+}
+
+export async function signInWithPassword(email: string, password: string): Promise<void> {
+  if (!supabase) return
+  const { error } = await supabase.auth.signInWithPassword({ email, password })
+  if (error) throw new Error(error.message)
+}
+
 export async function signOut() { await supabase?.auth.signOut() }
 
 export async function isAdmin(): Promise<boolean> {

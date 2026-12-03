@@ -37,6 +37,7 @@ export function Datenschutz() {
         <li><strong>Konto:</strong> Zum Schreiben von Bewertungen speichern wir deine E-Mail-Adresse (Login per E-Mail-Link). Sie wird nie öffentlich angezeigt. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</li>
         <li><strong>Bewertungen:</strong> Pseudonym, Bewertungstext, Sterne, Wohnzeitraum. Diese Inhalte sind öffentlich sichtbar. Wir geben die Identität von Verfasser:innen nur heraus, wenn wir gesetzlich dazu verpflichtet sind (z. B. § 21 TDDDG).</li>
         <li><strong>Meldungen:</strong> Grund, Begründung und E-Mail der meldenden Person, zur Bearbeitung nach Art. 16, 17 DSA.</li>
+        <li><strong>E-Mail-Versand:</strong> Login-E-Mails werden über Google Gmail (Google Ireland Ltd.) versendet; dabei werden deine E-Mail-Adresse und der Inhalt der Login-E-Mail an Google übermittelt. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</li>
         <li><strong>Datenbank:</strong> Supabase (Supabase Inc.), Serverstandort Frankfurt am Main (EU). Auftragsverarbeitungsvertrag nach Art. 28 DSGVO.</li>
         <li><strong>Karte:</strong> Kartenkacheln von OpenFreeMap; dabei wird deine IP-Adresse an den Kartenserver übertragen.</li>
         <li><strong>Adresssuche:</strong> Photon (komoot GmbH, Deutschland); dabei werden Suchbegriff und IP-Adresse übertragen.</li>

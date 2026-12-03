@@ -14,7 +14,7 @@ import { BUILDING_CRITERIA, KIEZ_CRITERIA, type Building, type Ratings } from '.
 const YEAR = new Date().getFullYear()
 
 export function WritePage() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const nav = useNavigate()
   const loc = useLocation()
   const [params] = useSearchParams()
@@ -47,10 +47,21 @@ export function WritePage() {
   const allRated = criteria.every((c) => ratings[c])
   const address = building?.address ?? hit?.address
   const targetOk = mode === 'kiez' ? !!kiezById(kiezId) : !!address
-  const canSubmit = targetOk && allRated && text.trim().length >= 30 && name.trim().length >= 2 && problems.length === 0 && c1 && c3 && (mode === 'kiez' || c2)
+  const MISSING: Record<string, Record<string, string>> = {
+    de: { target: 'Adresse auswählen bzw. Kiez wählen', stars: 'Alle Kategorien mit Sternen bewerten', text: 'Text: mindestens 30 Zeichen', name: 'Anzeigename: mindestens 2 Zeichen', filter: 'Text enthält nicht erlaubte Angaben (siehe oben)', c1: 'Häkchen: „Ich habe selbst hier gewohnt“', c2: 'Häkchen: „Mehrfamilienhaus“', c3: 'Häkchen: Nutzungsbedingungen' },
+    en: { target: 'Choose an address or neighbourhood', stars: 'Rate all categories with stars', text: 'Text: at least 30 characters', name: 'Display name: at least 2 characters', filter: 'Text contains content that is not allowed (see above)', c1: 'Tick: "I lived here myself"', c2: 'Tick: "apartment building"', c3: 'Tick: terms of use' },
+    tr: { target: 'Adres veya mahalle seç', stars: 'Tüm kategorilere yıldız ver', text: 'Metin: en az 30 karakter', name: 'Görünen ad: en az 2 karakter', filter: 'Metinde izin verilmeyen bilgi var (yukarıya bak)', c1: 'Kutucuk: "Burada bizzat oturdum"', c2: 'Kutucuk: "Bu bir apartman"', c3: 'Kutucuk: Kullanım şartları' },
+  }
+  const missing = [
+    !targetOk && 'target', !allRated && 'stars', text.trim().length < 30 && 'text', name.trim().length < 2 && 'name',
+    problems.length > 0 && 'filter', !c1 && 'c1', mode === 'building' && !c2 && 'c2', !c3 && 'c3',
+  ].filter(Boolean) as string[]
+  const canSubmit = missing.length === 0
+  const [tried, setTried] = useState(false)
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
+    setTried(true)
     if (!canSubmit) return
     setBusy(true); setErr('')
     try {
@@ -100,7 +111,7 @@ export function WritePage() {
       </fieldset>
 
       <label>{t('yourText')}
-        <textarea required minLength={30} maxLength={3000} rows={7} value={text} onChange={(e) => setText(e.target.value)} />
+        <textarea maxLength={3000} rows={7} value={text} onChange={(e) => setText(e.target.value)} />
         <span className="muted small">{t('textHint')}</span>
       </label>
       {problems.map((p) => <p key={p} className="error">⚠ {t(('f_' + p) as TKey)}</p>)}
@@ -116,15 +127,17 @@ export function WritePage() {
         <label className="inline"><input type="radio" checked={ret === false} onChange={() => setRet(false)} /> {t('no')}</label>
       </div>
 
-      <label>{t('pseudonym')}<input required minLength={2} maxLength={40} value={name} onChange={(e) => setName(e.target.value)} /></label>
+      <label>{t('pseudonym')}<input maxLength={40} value={name} onChange={(e) => setName(e.target.value)} /></label>
 
       <label className="inline"><input type="checkbox" checked={c1} onChange={(e) => setC1(e.target.checked)} /> {t('confirmTenant')}</label>
       {mode === 'building' && <label className="inline"><input type="checkbox" checked={c2} onChange={(e) => setC2(e.target.checked)} /> {t('confirmMulti')}</label>}
       <label className="inline"><input type="checkbox" checked={c3} onChange={(e) => setC3(e.target.checked)} /> <span>{t('confirmTerms')} (<Link to="/nutzungsbedingungen" target="_blank">{t('terms')}</Link>)</span></label>
 
-      {!allRated && <p className="muted small">{t('rateAll')}</p>}
-      {err && <p className="error">{err}</p>}
-      <button type="submit" disabled={!canSubmit || busy}>{t('submit')}</button>
+      {tried && missing.length > 0 && (
+        <ul className="error">{missing.map((m) => <li key={m}>{(MISSING[lang] ?? MISSING.de)[m]}</li>)}</ul>
+      )}
+      {err && <p className="error">⚠ {err}</p>}
+      <button type="submit" disabled={busy}>{busy ? '…' : t('submit')}</button>
     </form>
   )
 }

@@ -6,6 +6,10 @@ import type { Building } from '../lib/types'
 // Free vector tiles (OpenFreeMap, no API key) + Berlin district polygons coloured by average Kiez score.
 const STYLE = 'https://tiles.openfreemap.org/styles/positron'
 
+// Vite does not bundle MapLibre's worker file, so it is copied to public/ (see package.json prebuild)
+// and loaded from next to index.html.
+maplibregl.setWorkerUrl(new URL('./maplibre-gl-worker.mjs', document.baseURI).href)
+
 interface Props {
   bezirkScores: Record<string, number | null>
   buildings: Building[]
@@ -23,7 +27,7 @@ export function BerlinMap({ bezirkScores, buildings, onBezirk, onBuilding }: Pro
 
   useEffect(() => {
     if (!el.current) return
-    const m = new maplibregl.Map({ container: el.current, style: STYLE, center: [13.405, 52.52], zoom: 9.6, attributionControl: { compact: true } })
+    const m = new maplibregl.Map({ container: el.current, style: STYLE, bounds: [[13.09, 52.34], [13.76, 52.68]], fitBoundsOptions: { padding: 8 }, attributionControl: { compact: true } })
     map.current = m
     m.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right')
     m.on('load', async () => {

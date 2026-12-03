@@ -23,7 +23,10 @@ function Shell() {
     <>
       {DEMO && <div className="demo-banner">{t('demo')}</div>}
       <header className="top">
-        <Link to="/" className="logo">🏘️ Nachba<b>Rate</b></Link>
+        <Link to="/" className="logo">
+          <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#11402f" /><path d="M8 15.5 16 9l8 6.5V24h-5v-5h-6v5H8z" fill="#ffd21f" /></svg>
+          <span>Nachba<b>Rate</b></span>
+        </Link>
         <nav>
           <Link to="/bewerten" className="button small">{t('writeReview')}</Link>
           <select value={lang} onChange={(e) => setLang(e.target.value as Lang)} aria-label="Sprache">
